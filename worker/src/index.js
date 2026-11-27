@@ -1,4 +1,4 @@
-// Mawaed API: a Cloudflare Worker with a D1 (SQLite) database. Student concept project.
+// Mawaed API: a Cloudflare Worker with a D1 (SQLite) database. Concept project.
 const ORIGINS = ['https://kareemsakroo67-ship-it.github.io', 'http://localhost:8772', 'http://localhost:5173'];
 const SERVICES = ['portrait', 'family', 'product'];
 // Studio settings in one place (the first step toward owner-editable settings).
@@ -75,7 +75,7 @@ export default {
     const url = new URL(req.url);
     const p = url.pathname.replace(/\/+$/, '') || '/';
     try {
-      if (p === '/' ) return json(req, { name: 'Mawaed API', note: 'Student concept project, fictional studio.' });
+      if (p === '/' ) return json(req, { name: 'Mawaed API', note: 'Concept project, fictional studio.' });
       if (p === '/api/slots' && req.method === 'GET') {
         const date = url.searchParams.get('date') || '';
         if (!validDate(date)) return fail(req, 400, 'bad_date');
