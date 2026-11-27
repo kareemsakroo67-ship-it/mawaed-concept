@@ -6,7 +6,7 @@ function useLang(){const [l,setL]=useState(()=>{try{return localStorage.getItem(
  useEffect(()=>{const d=document.documentElement;d.lang=l;d.dir=l==='ar'?'rtl':'ltr';try{localStorage.setItem('ks_lang',l)}catch{}},[l]);return [l,setL]}
 const nf=(l,n)=>new Intl.NumberFormat(l==='ar'?'ar-EG':'en-US',{useGrouping:false}).format(n);
 const fmtDay=(l,s)=>new Intl.DateTimeFormat(l==='ar'?'ar-EG':'en-GB',{weekday:'short',day:'numeric',month:'short'}).format(new Date(s+'T12:00:00'));
-const fmtHour=(l,h)=>nf(l,h>12?h-12:h)+':00 '+(l==='ar'?(h>=12?'م':'ص'):(h>=12?'PM':'AM'));
+const fmtHour=(l,h)=>l==='ar'?'\u2068'+nf(l,h>12?h-12:h)+' '+(h>=12?'م':'ص')+'\u2069':nf(l,h>12?h-12:h)+':00 '+(h>=12?'PM':'AM');
 const L=({children})=><bdi dir="ltr">{children}</bdi>;
 function Book({l,t}){
  const [svc,setSvc]=useState(null),[day,setDay]=useState(null),[slots,setSlots]=useState(null),[hour,setHour]=useState(null);
