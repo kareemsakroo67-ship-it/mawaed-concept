@@ -1,0 +1,19 @@
+{
+ "started": "2026-11-27T23:00:34.026Z",
+ "target": "live",
+ "res": [
+  {
+   "idx": 1,
+   "status": 201,
+   "ms": 928,
+   "result": "MW-1005"
+  },
+  {
+   "idx": 2,
+   "status": 409,
+   "ms": 847,
+   "result": "taken"
+  }
+ ],
+ "note": "Run from a browser on the portfolio origin against the production Worker. Latency includes the network from the test browser."
+}
