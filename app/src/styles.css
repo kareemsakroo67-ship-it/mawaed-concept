@@ -1,0 +1,26 @@
+@font-face{font-family:Cairo;font-style:normal;font-weight:400 800;font-display:swap;src:url(./fonts/cairo-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-style:normal;font-weight:400 800;font-display:swap;src:url(./fonts/cairo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+*{box-sizing:border-box}body{margin:0;background:#05060a;color:#eef2f7;font:17px/1.7 Cairo,"Segoe UI",Arial,sans-serif;background-image:radial-gradient(circle at 80% -10%,#19f0ff22,transparent 40%),radial-gradient(circle at 0 10%,#8a5cff22,transparent 35%)}
+html[lang=ar] body{line-height:1.9}a{color:#19f0ff}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;background:#19f0ff;color:#050608;padding:10px 14px;border-radius:8px;z-index:9}.skip:focus{top:8px}
+header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;max-width:900px;margin:0 auto;padding:12px 16px}
+.back{font-size:14px;min-height:44px;display:inline-flex;align-items:center}.brand{display:flex;gap:8px;align-items:center;font-size:20px}.logo{background:#19f0ff;color:#050608;border-radius:8px;width:32px;height:32px;display:grid;place-items:center;font-weight:800}
+nav{display:flex;gap:6px}button{font:inherit;color:inherit;cursor:pointer}
+nav button,.lg{min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1.5px solid #ffffff44;background:#0d1117}nav button.on{background:#19f0ff;color:#050608;border-color:#19f0ff;font-weight:700}
+:focus-visible{outline:3px solid #19f0ff;outline-offset:2px}
+main{max-width:900px;margin:0 auto;padding:8px 16px 40px}h1{font-size:clamp(28px,6vw,44px);line-height:1.2;margin:.4em 0}html[lang=ar] h1{letter-spacing:0}
+.tag{display:inline-block;border:1.5px solid #19f0ff;color:#19f0ff;border-radius:99px;padding:2px 12px;font-size:14px}.lead{color:#c3cbd8}
+.mock{border:1.5px dashed #ffb84d;color:#ffcf7a;border-radius:10px;padding:8px 12px;font-size:14px}
+.card{background:#0d1117;border:1.5px solid #ffffff2e;border-radius:16px;padding:16px;margin:14px 0;min-width:0}legend{padding:0 8px;color:#19f0ff;font-weight:700}
+fieldset.card{margin-inline:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.opt{display:flex;flex-direction:column;gap:2px;text-align:start;padding:12px;border-radius:12px;border:1.5px solid #ffffff44;background:#05060a;min-height:44px}.opt span{color:#c3cbd8;font-size:15px}.opt small{color:#9fb0c3}.opt.on{border-color:#19f0ff;box-shadow:0 0 0 2px #19f0ff55}
+.row{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid #ffffff44;background:#05060a}.chip.on{background:#19f0ff;color:#050608;border-color:#19f0ff;font-weight:700}.chip:disabled{opacity:.6;text-decoration:line-through;cursor:not-allowed}
+label{display:block;margin-top:10px;font-weight:600}input{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid #ffffff55;background:#05060a;color:#eef2f7;font:inherit}
+.btn{min-height:44px;padding:0 20px;border-radius:12px;border:0;background:#19f0ff;color:#050608;font-weight:800;margin-top:10px}.btn.o{background:transparent;color:#eef2f7;border:1.5px solid #ffffff55}.btn.s{min-height:44px;padding:0 12px;margin:2px}.btn:disabled{opacity:.6}
+.err{color:#ff8a8a;min-height:1.7em;margin:6px 0}.muted{color:#9fb0c3;font-size:15px}.ok h2{color:#19f0ff}
+.spread{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}th,td{padding:8px;text-align:start;border-bottom:1px solid #ffffff22;vertical-align:top}
+.st{padding:2px 10px;border-radius:99px;font-size:14px;border:1.5px solid}.st.pending{color:#ffcf7a}.st.confirmed{color:#6ef3a5}.st.cancelled{color:#ff8a8a}
+footer{max-width:900px;margin:0 auto;padding:16px;color:#9fb0c3;font-size:14px;border-top:1px solid #ffffff22}
+@media(prefers-reduced-motion:no-preference){.opt,.chip,.btn{transition:transform .15s}.opt:hover,.chip:hover:not(:disabled){transform:translateY(-2px)}}
+.bl{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px}.bk{border:1.5px solid #ffffff2e;border-radius:12px;padding:12px;background:#05060a}.nw{white-space:nowrap}
