@@ -1,6 +1,6 @@
 # MAWAED (مواعيد) - Booking app (front end + server)
 
-A student concept project by Kareem Sakr. The studio in it (Studio Nour) is fictional. It has no real clients, bookings or users, so please use test names only.
+A concept project by Kareem Sakr, web developer. The studio in it (Studio Nour) is fictional. It has no real clients, bookings or users, so please use test names only.
 
 **Live demo:** https://kareemsakroo67-ship-it.github.io/mawaed/
 **Case study:** https://kareemsakroo67-ship-it.github.io/work/mawaed/
