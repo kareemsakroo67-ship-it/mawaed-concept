@@ -10,6 +10,8 @@ const real={
  createBooking:p=>call('/api/bookings',{method:'POST',body:JSON.stringify({service:p.service,date:p.date,hour:p.hour,name:p.name,phone:p.phone,note:p.note})}),
  adminLogin:async pw=>(await call('/api/admin/login',{method:'POST',body:JSON.stringify({password:pw})})).token,
  listBookings:(_,t)=>call('/api/admin/bookings',{},t),
+ cancelBooking:p=>call('/api/bookings/cancel',{method:'POST',body:JSON.stringify({code:p.code,phone:p.phone})}),
+ summary:(t)=>call('/api/admin/summary',{},t),
  setStatus:(id,s,t)=>call('/api/admin/bookings/'+id,{method:'PATCH',body:JSON.stringify({status:s})},t)};
 // Data layer. This version is a MOCK that stores data in the browser (localStorage).
 // Every function is async and has the same shape the real REST API will have,
@@ -21,13 +23,22 @@ const wait=()=>new Promise(r=>setTimeout(r,250));
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||seed()}catch{return seed()}};
 const save=d=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch{}};
 export const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-export function days(){const o=[];const d=new Date();for(let i=1;o.length<7;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(x.getDay()!==5)o.push(iso(x))}return o}
-function seed(){const d=days();const b=[
+// "Today" in the studio's time zone (Cairo), so the day list matches what the server accepts.
+const cairoToday=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return new Date(Date.UTC(+p.year,+p.month-1,+p.day))};
+export function days(){const o=[];const d=cairoToday();for(let i=0;o.length<7;i++){const x=new Date(d.getTime()+i*864e5);if(x.getUTCDay()!==5)o.push(x.toISOString().slice(0,10))}return o}
+function seed(){const d=days().slice(1);const b=[
  {id:1,code:'MW-1001',service:'portrait',date:d[0],hour:11,name:'Demo Client A',phone:'0100000001',note:'',status:'confirmed'},
  {id:2,code:'MW-1002',service:'family',date:d[0],hour:14,name:'Demo Client B',phone:'0100000002',note:'',status:'pending'},
  {id:3,code:'MW-1003',service:'product',date:d[1],hour:10,name:'Demo Client C',phone:'0100000003',note:'',status:'pending'}];
  const x={next:4,bookings:b};save(x);return x}
-async function m_listSlots(date){await wait();const d=load();const taken=d.bookings.filter(b=>b.date===date&&b.status!=='cancelled').map(b=>b.hour);return HOURS.map(h=>({hour:h,free:!taken.includes(h)}))}
+async function m_listSlots(date){await wait();const d=load();const taken=d.bookings.filter(b=>b.date===date&&b.status!=='cancelled').map(b=>b.hour);return HOURS.map(h=>({hour:h,free:!taken.includes(h),reason:taken.includes(h)?'taken':null}))}
+async function m_cancel(p){await wait();const d=load();const m=String(p.code||'').trim().toUpperCase().match(/^MW-(\d+)$/);const dg=s=>String(s||'').replace(/\D/g,'');
+ const b=m&&d.bookings.find(x=>x.id===Number(m[1])-1000&&dg(x.phone)===dg(p.phone));
+ if(!b){const e=new Error('not_found');e.code='not_found';throw e}
+ if(b.status==='cancelled'){const e=new Error('already_cancelled');e.code='already_cancelled';throw e}
+ b.status='cancelled';save(d);return{code:b.code,service:b.service,date:b.date,hour:b.hour,status:b.status}}
+async function m_summary(){await wait();const d=load();const t=days()[0];const w=new Date(Date.parse(t)+6*864e5).toISOString().slice(0,10);const a=d.bookings.filter(b=>b.status!=='cancelled'&&b.date>=t);
+ return{today:a.filter(b=>b.date===t).length,week:a.filter(b=>b.date<=w).length,pending:a.filter(b=>b.status==='pending').length,confirmed:a.filter(b=>b.status==='confirmed').length}}
 async function m_createBooking(p){await wait();const d=load();
  if(d.bookings.some(b=>b.date===p.date&&b.hour===p.hour&&b.status!=='cancelled')){const e=new Error('taken');e.code='taken';throw e}
  const id=d.next++;const b={id,code:'MW-'+(1000+id),service:p.service,date:p.date,hour:p.hour,name:p.name.trim().slice(0,60),phone:p.phone.trim().slice(0,20),note:(p.note||'').trim().slice(0,200),status:'pending'};
@@ -42,4 +53,6 @@ export const createBooking=(...a)=>LIVE?real.createBooking(...a):m_createBooking
 export const adminLogin=(...a)=>LIVE?real.adminLogin(...a):m_adminLogin(...a);
 export const listBookings=(_,t)=>LIVE?real.listBookings(_,t):m_listBookings();
 export const setStatus=(id,s,t)=>LIVE?real.setStatus(id,s,t):m_setStatus(id,s);
+export const cancelBooking=(...a)=>LIVE?real.cancelBooking(...a):m_cancel(...a);
+export const summary=(t)=>LIVE?real.summary(t):m_summary();
 export const resetDemo=()=>LIVE?Promise.resolve():m_resetDemo();
